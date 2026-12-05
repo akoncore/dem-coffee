@@ -1,0 +1,54 @@
+erDiagram
+    categories ||--o{ menu_items : "санатқа жатады"
+    customers  ||--o{ bookings : "жасайды"
+    zones      ||--o{ bookings : "орналасады"
+    bookings   ||--o{ booking_items : "құрамында"
+    menu_items ||--o{ booking_items : "тапсырылады"
+
+    categories {
+        serial id PK
+        varchar code UK "coffee, dessert"
+        varchar name
+        int sort_order
+    }
+    menu_items {
+        serial id PK
+        int category_id FK
+        varchar name UK
+        text description
+        varchar image
+        varchar size
+        int price "теңге"
+        boolean is_available
+        int sort_order
+    }
+    zones {
+        serial id PK
+        varchar code UK "quiet, social"
+        varchar name
+        varchar description
+        smallint tables_count "үстел саны"
+        smallint max_guests
+    }
+    customers {
+        serial id PK
+        varchar name
+        varchar phone UK
+        timestamptz created_at
+    }
+    bookings {
+        uuid id PK
+        int customer_id FK
+        int zone_id FK
+        date date
+        time time
+        smallint guests
+        varchar comment
+        timestamptz created_at
+    }
+    booking_items {
+        uuid booking_id PK,FK
+        int menu_item_id PK,FK
+        smallint quantity
+        int unit_price
+    }

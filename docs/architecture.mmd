@@ -1,0 +1,16 @@
+flowchart TB
+    U["👤 Пайдаланушы<br/>сайтта бронь жасайды"]
+    A["<b>1. Браузер</b><br/>public/index.html + app.js<br/>fetch('/api/bookings', POST)"]
+    E["<b>2. Node.js сервер</b><br/>server.js (Express, порт 3000)<br/>деректерді тексереді"]
+    P["<b>3. pg кітапханасы</b><br/>.env арқылы қосылады<br/>INSERT INTO bookings ..."]
+    DB[("<b>4. PostgreSQL</b><br/>dem_coffee дерекқоры<br/>6 кесте, порт 5432")]
+    G["<b>pgAdmin</b><br/>сол дерекқорды<br/>көру және өңдеу"]
+
+    U --> A
+    A -- "HTTP сұрау (JSON)" --> E
+    E --> P
+    P -- "SQL сұрау" --> DB
+    DB -. "нәтиже" .-> P
+    P -.-> E
+    E -. "JSON жауап" .-> A
+    G <-- "қосылады" --> DB
